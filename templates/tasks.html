@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %} Tasks List {% endblock %}
+
+{% block content %}
+<p class="subtitle has-text-centered">
+  Tasks Ahead
+  {% if current_user.is_authenticated %}
+    - {{current_user.username }} -
+  {% endif %}
+</p>
+
+<section class="is-flex is-justify-content-center is-align-items-center">
+  <form action="{{ url_for('add_task') }}" method="post">
+    <div class="field">
+      <div class="control is-flex is-justify-content-center is-align-items-center">
+        <label class="radio mr-4">
+          <input type="radio" name="mode" value="manual" checked>Manual
+        </label>
+
+        <label class="radio">
+          <input type="radio" name="mode" value="agent">Agent
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="task">Write your New Task:</label>
+      <div class="control has-icons-left has-icons-right">
+        <span class="icon is-small is-left">
+          <i class="fas fa-bars"></i>
+        </span>
+        <input class="input" type="text" id="task" name="task" placeholder="New Task here" />
+      </div>
+    </div>
+
+    <div class="control">
+      <button class="button is-primary is-fullwidth" type="submit">
+        Add Task
+      </button>
+    </div>
+  </form>
+</section>
+
+<hr class="line" />
+
+<section class="is-flex is-justify-content-center is-align-items-center">
+    <ul class="box task-scroll">
+        {% for task in tasks %}
+        <li class="is-flex is-justify-content-space-between is-align-items-center mb-3">
+          <div class="element">
+            <form action="{{ url_for('toggle_task', id=task.id) }}" method="POST">
+                    <button
+                            type="submit"
+                            class="task-link"
+                            style="text-decoration: {{ 'line-through' if task.completed else 'none'}}"
+                    >
+                      <span class="is-size-4">{{task.task}}</span>
+                    </button>
+            </form>
+          </div>
+
+          <div class="ml-5">
+            <form action="{{ url_for('remove_task', id=task.id) }}" method='POST'>
+                <button
+                        type="submit"
+                        class="button is-danger is-outlined is-small"
+                >
+                  <span class="icon">
+                    <i class="fa fa-trash-can" aria-hidden="true"></i>
+                  </span>
+                </button>
+            </form>
+          </div>
+        </li>
+        {% endfor%}
+    </ul>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="is-flex is-justify-content-center mt-5 mb-4">
+      <div class="notification is-success flash-message">
+        <button class="delete"></button>
+          {% for message in messages %}
+            <p class="message-text">{{message}}</p>
+          {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% endblock %}

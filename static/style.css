@@ -1,0 +1,35 @@
+.task-scroll {
+    width: 100%;
+    max-width: 650px;
+    height: 400px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8b5cf6 transparent;
+}
+
+.task-scroll li {
+    gap: 15px;
+}
+
+.task-scroll li .element {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-scroll li .task-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.users-container {
+    gap: 15px;
+}
+
+.flash-message {
+    width: 100%;
+    max-width: 650px;
+}
